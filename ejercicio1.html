@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Suma de Dos Números</title>
+</head>
+<body>
+    Número 1: <input id="n1" value="5"><br>
+    Número 2: <input id="n2" value="7"><br>
+    <button onclick="sumar()">Sumar</button>
+    <p id="res"></p>
+
+    <script>
+        // Al cargar la página, calcular automáticamente
+        window.onload = function() {
+            sumar();
+        };
+
+        function sumar() {
+            let a = parseInt(document.getElementById('n1').value);
+            let b = parseInt(document.getElementById('n2').value);
+            document.getElementById('res').innerText = 'Resultado: ' + (a + b);
+        }
+    </script>
+</body>
+</html>

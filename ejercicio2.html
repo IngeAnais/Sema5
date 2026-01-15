@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Verificar Calificación</title>
+</head>
+<body>
+    <h2>Ingrese una calificación (0–20)</h2>
+
+    <input type="number" id="notaInput" min="0" max="20" placeholder="Ejemplo: 15">
+    <button id="btnVerificar">Verificar</button>
+
+    <p id="mensaje"></p> <!-- Aquí se mostrará el resultado -->
+
+    <script>
+        const inputNota = document.getElementById("notaInput");
+        const btn = document.getElementById("btnVerificar");
+        const mensaje = document.getElementById("mensaje");
+
+        btn.addEventListener("click", function() {
+            let nota = parseInt(inputNota.value);
+
+            if (isNaN(nota) || nota < 0 || nota > 20) {
+                mensaje.textContent = "Por favor ingresa una calificación válida (0–20).";
+                return;
+            }
+
+            if (nota < 10) {
+                mensaje.textContent = "Muy bajo";
+            } else if (nota <= 13) {
+                mensaje.textContent = "Regular";
+            } else if (nota <= 17) {
+                mensaje.textContent = "Bueno";
+            } else {
+                mensaje.textContent = "Excelente";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nombre del Mes</title>
+</head>
+<body>
+    <h2>Ingrese un número del 1 al 12 para ver el mes</h2>
+
+    <input type="number" id="mesInput" min="1" max="12" placeholder="Ejemplo: 5">
+    <button id="btnMostrar">Mostrar Mes</button>
+
+    <p id="resultado"></p> <!-- Resultado se mostrará aquí -->
+
+    <script>
+        const inputMes = document.getElementById("mesInput");
+        const btnMostrar = document.getElementById("btnMostrar");
+        const resultado = document.getElementById("resultado");
+
+        btnMostrar.addEventListener("click", function() {
+            let mes = parseInt(inputMes.value);
+
+            let nombreMes;
+
+            switch (mes) {
+                case 1: nombreMes = "Enero"; break;
+                case 2: nombreMes = "Febrero"; break;
+                case 3: nombreMes = "Marzo"; break;
+                case 4: nombreMes = "Abril"; break;
+                case 5: nombreMes = "Mayo"; break;
+                case 6: nombreMes = "Junio"; break;
+                case 7: nombreMes = "Julio"; break;
+                case 8: nombreMes = "Agosto"; break;
+                case 9: nombreMes = "Septiembre"; break;
+                case 10: nombreMes = "Octubre"; break;
+                case 11: nombreMes = "Noviembre"; break;
+                case 12: nombreMes = "Diciembre"; break;
+                default:
+                    nombreMes = "";
+            }
+
+            if (nombreMes) {
+                resultado.textContent = "El mes es: " + nombreMes;
+            } else {
+                resultado.textContent = "Número inválido. Ingresa 1 al 12.";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio de Sesión</title>
+</head>
+<body>
+    <h2>Formulario de Inicio de Sesión</h2>
+
+    <label>Nombre de usuario:</label><br>
+    <input type="text" id="usuarioInput" placeholder="Ingresa usuario"><br><br>
+
+    <label>Contraseña:</label><br>
+    <input type="password" id="contrasenaInput" placeholder="Ingresa contraseña"><br><br>
+
+    <button id="btnLogin">Iniciar Sesión</button>
+
+    <p id="mensaje"></p> <!-- Aquí se mostrará el resultado -->
+
+    <script>
+        document.getElementById("btnLogin").addEventListener("click", function () {
+            let usuario = document.getElementById("usuarioInput").value;
+            let contrasena = document.getElementById("contrasenaInput").value;
+
+            // Credenciales predefinidas
+            const usuarioCorrecto = "admin";
+            const contrasenaCorrecta = "12345";
+
+            if (usuario === usuarioCorrecto && contrasena === contrasenaCorrecta) {
+                document.getElementById("mensaje").textContent = "Inicio de sesión correcto";
+            } else {
+                document.getElementById("mensaje").textContent = "Nombre de usuario o contraseña incorrecto";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Básica</title>
+</head>
+<body>
+    <h2>Calculadora</h2>
+
+    Número 1: <input type="number" id="num1" placeholder="Ingresa el primer número"><br><br>
+    Operador: <input type="text" id="operador" placeholder="+, -, *, /"><br><br>
+    Número 2: <input type="number" id="num2" placeholder="Ingresa el segundo número"><br><br>
+
+    <button id="btnCalcular">Calcular</button>
+
+    <p id="resultado"></p> <!-- Aquí se mostrará el resultado -->
+
+    <script>
+        document.getElementById("btnCalcular").addEventListener("click", function() {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+            let op = document.getElementById("operador").value.trim();
+
+            if (isNaN(n1) || isNaN(n2)) {
+                document.getElementById("resultado").textContent = "Por favor ingresa números válidos.";
+                return;
+            }
+
+            let res;
+
+            switch (op) {
+                case "+":
+                    res = n1 + n2;
+                    break;
+                case "-":
+                    res = n1 - n2;
+                    break;
+                case "*":
+                    res = n1 * n2;
+                    break;
+                case "/":
+                    if (n2 === 0) {
+                        document.getElementById("resultado").textContent = "Error: división entre 0.";
+                        return;
+                    }
+                    res = n1 / n2;
+                    break;
+                default:
+                    document.getElementById("resultado").textContent = "Operador inválido. Usa +, -, * o /.";
+                    return;
+            }
+
+            document.getElementById("resultado").textContent = "Resultado: " + res;
+        });
+    </script>
+</body>
+</html>

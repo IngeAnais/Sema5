@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tipo de Clima por Temperatura</title>
+</head>
+<body>
+    <h2>Verificar tipo de clima según la temperatura</h2>
+
+    Temperatura (°C): <input type="number" id="tempInput"><br><br>
+
+    <button onclick="evaluarClima()">Ver Tipo de Clima</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function evaluarClima() {
+            let tp = parseFloat(document.getElementById("tempInput").value);
+            let mensaje = "";
+
+            if (tp <= 10) {
+                mensaje = "Frío";
+            } else if (tp <= 20) {
+                mensaje = "Nublado";
+            } else if (tp <= 30) {
+                mensaje = "Caluroso";
+            } else {
+                mensaje = "Tropical";
+            }
+
+            document.getElementById("resultado").textContent = mensaje;
+        }
+    </script>
+</body>
+</html>

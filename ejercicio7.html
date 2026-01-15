@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Descuento o Recargo en Farmacia</title>
+</head>
+<body>
+    <h2>Farmacia – Descuento y Recargo</h2>
+
+    <label for="compra">Valor de compra:</label><br>
+    <input type="number" id="compra" placeholder="Ej. 100"><br><br>
+
+    <label for="tipoPago">Tipo de pago:</label><br>
+    <select id="tipoPago">
+        <option value="contado">Contado</option>
+        <option value="tarjeta">Tarjeta</option>
+    </select><br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcular() {
+            let compra = parseFloat(document.getElementById("compra").value);
+            let tipo = document.getElementById("tipoPago").value;
+
+            if (isNaN(compra) || compra <= 0) {
+                document.getElementById("resultado").textContent = "Ingresa un valor de compra válido.";
+                return;
+            }
+
+            let descuento = 0;
+            let recargo = 0;
+            let total = compra;
+
+            if (tipo === "contado") {
+                descuento = compra * 0.05;   // 5% de descuento
+                total = compra - descuento;
+            } else if (tipo === "tarjeta") {
+                recargo = compra * 0.03;     // 3% de recargo
+                total = compra + recargo;
+            }
+
+            document.getElementById("resultado").innerHTML =
+                "Compra: " + compra.toFixed(2) + "<br>" +
+                "Descuento: " + descuento.toFixed(2) + "<br>" +
+                "Recargo: " + recargo.toFixed(2) + "<br>" +
+                "Total a pagar: " + total.toFixed(2);
+        }
+    </script>
+</body>
+</html>
